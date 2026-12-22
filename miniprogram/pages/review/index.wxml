@@ -1,0 +1,83 @@
+<view class="page-wrap">
+  <view class="card meta-card">
+    <view class="meta-top">
+      <view>
+        <view class="meta-title">对阵 {{game.opponent || "示例棋局"}}</view>
+        <view class="muted">{{game.opening || "西班牙开局"}} · {{game.color === 'black' ? '执黑' : '执白'}} · {{game.result || '1-0'}}</view>
+      </view>
+      <button class="btn-ghost" bindtap="flipBoard">翻转棋盘</button>
+    </view>
+  </view>
+
+  <view class="board-card">
+    <view class="board">
+      <view wx:for="{{grid}}" wx:key="key" class="board-row">
+        <view
+          wx:for="{{item.cells}}"
+          wx:for-item="cell"
+          wx:key="key"
+          class="sq {{cell.isDark ? 'sq-dark' : 'sq-light'}} {{cell.isHighlight ? 'sq-hl' : ''}}"
+        >
+          <text class="piece {{cell.isWhitePiece ? 'piece-w' : 'piece-b'}}">{{cell.piece}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="step-status">
+      <text class="step-label">{{currentLabel}}</text>
+      <text class="muted">{{stepIndex}} / {{maxStep}}</text>
+    </view>
+
+    <view class="ctrl-row">
+      <button class="ctrl-btn" bindtap="goFirst">|◀</button>
+      <button class="ctrl-btn" bindtap="goPrev">◀</button>
+      <button class="ctrl-btn ctrl-main" bindtap="goNext">▶</button>
+      <button class="ctrl-btn" bindtap="goLast">▶|</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">引擎定量摘要</view>
+    <view class="stat-row">
+      <view class="stat-box">
+        <view class="stat-val">{{game.accuracy ? game.accuracy + '%' : '--'}}</view>
+        <view class="muted">精准度</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-val">{{game.acpl !== null && game.acpl !== undefined ? game.acpl : '--'}}</view>
+        <view class="muted">均损 (ACPL)</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-val">{{game.blunders !== null && game.blunders !== undefined ? game.blunders : '--'}}</view>
+        <view class="muted">漏着次数</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">着法列表</view>
+    <view class="move-list">
+      <view
+        wx:for="{{moves}}"
+        wx:key="index"
+        class="move-pill {{stepIndex === item.index ? 'move-pill-on' : ''}}"
+        data-idx="{{item.index}}"
+        bindtap="jumpTo"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card coach-card">
+    <view class="coach-head">
+      <view class="coach-title" style="margin-bottom: 0;">淙棋点评</view>
+      <button class="coach-btn" loading="{{analyzing}}" bindtap="runCoachAnalysis">生成复盘</button>
+    </view>
+    <view class="coach-text">{{game.coachNote || "请先在「1 录入」页导入一盘棋谱。点击右上角「生成复盘」，即可生成淙棋点评。"}}</view>
+    <view wx:if="{{suggestedGoal}}" class="goal-suggest">
+      <view class="goal-suggest-text">推荐目标：{{suggestedGoal}}</view>
+      <button class="goal-adopt-btn" bindtap="adoptGoal">加入档案</button>
+    </view>
+  </view>
+</view>

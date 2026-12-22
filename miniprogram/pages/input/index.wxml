@@ -1,0 +1,109 @@
+<view class="page-wrap">
+  <view class="hero-card">
+    <view class="hero-title">1 · 拍照录入与校对</view>
+    <view class="hero-sub">拍下比赛记录纸或粘贴 PGN，按赛事目录归档保存</view>
+  </view>
+
+  <view class="card">
+    <view class="row-between">
+      <view class="section-title" style="margin-bottom: 0;">记录纸拍照上传</view>
+      <text class="gold-badge">云存储就绪</text>
+    </view>
+    <view class="photo-box" bindtap="choosePhoto">
+      <image wx:if="{{photoTempPath}}" class="photo-preview" src="{{photoTempPath}}" mode="aspectFit"></image>
+      <view wx:else class="photo-empty">
+        <view class="photo-plus">+</view>
+        <view class="photo-tip">点击拍照或从相册选择棋谱照片</view>
+        <view class="muted">上传后可点击 AI 识别自动填充 PGN</view>
+      </view>
+    </view>
+    <view wx:if="{{photoTempPath}}" class="ocr-bar">
+      <text class="muted">{{photoFileId ? "已上传云端，可直接识别" : "云存储直传，建议先裁剪有字列"}}</text>
+      <view class="ocr-actions">
+        <button class="btn-crop" disabled="{{recognizing}}" bindtap="cropPhoto">裁剪</button>
+        <button class="btn-ocr" loading="{{recognizing}}" disabled="{{recognizing}}" bindtap="recognizePhoto">{{recognizing ? "识别中..." : "AI 识别棋谱"}}</button>
+      </view>
+    </view>
+    <view wx:if="{{uncertainMoves.length > 0}}" class="warn-box">
+      <view style="font-weight: 600; margin-bottom: 6rpx;">以下着法建议重点核对：</view>
+      <view wx:for="{{uncertainMoves}}" wx:key="index" class="warn-item">
+        第 {{item.moveNo}} 回合 {{item.side}}「{{item.raw}}」
+        <text wx:if="{{item.candidates && item.candidates.length}}"> → 候选：{{item.candidates}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row-between" style="margin-bottom: 12rpx;">
+      <view class="section-title" style="margin-bottom: 0;">PGN 棋谱录入</view>
+      <button class="btn-ghost" bindtap="fillSample">填入示例</button>
+    </view>
+    <textarea
+      class="pgn-input"
+      value="{{pgn}}"
+      bindinput="onPgnInput"
+      maxlength="-1"
+      placeholder="粘贴标准 PGN，例如：1. e4 e5 2. Nf3 Nc6 ..."
+    ></textarea>
+    <view wx:if="{{checkError}}" class="error-box">
+      第 {{errorMoveNo}} 回合 {{errorSide}} 异常：{{checkError}}
+    </view>
+    <view wx:elif="{{parsedOk}}" class="ok-box">
+      校验通过：共 {{fullMoves}} 回合（{{moveCount}} 步）
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">对局信息与目录</view>
+    <view class="form-row">
+      <text class="form-label">目录/赛事</text>
+      <input
+        class="form-input"
+        value="{{folder}}"
+        data-field="folder"
+        bindinput="onFieldInput"
+        placeholder="如：2026长沙大师赛（留空存为日常对局）"
+      />
+    </view>
+    <view wx:if="{{folderOptions.length > 0}}" class="folder-chips">
+      <view
+        wx:for="{{folderOptions}}"
+        wx:key="*this"
+        class="folder-chip {{folder === item ? 'folder-chip-on' : ''}}"
+        data-val="{{item}}"
+        bindtap="onSelectFolder"
+      >
+        {{item}}
+      </view>
+    </view>
+    <view class="form-row">
+      <text class="form-label">对手</text>
+      <input class="form-input" value="{{opponent}}" data-field="opponent" bindinput="onFieldInput" placeholder="对手姓名或昵称" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">对手分</text>
+      <input class="form-input" type="number" value="{{opponentElo}}" data-field="opponentElo" bindinput="onFieldInput" placeholder="例如 1650（可选）" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">执子</text>
+      <view class="chip-group">
+        <view class="chip {{color === 'white' ? 'chip-on' : ''}}" data-val="white" bindtap="onSelectColor">执白</view>
+        <view class="chip {{color === 'black' ? 'chip-on' : ''}}" data-val="black" bindtap="onSelectColor">执黑</view>
+      </view>
+    </view>
+    <view class="form-row">
+      <text class="form-label">结果</text>
+      <view class="chip-group">
+        <view class="chip {{result === '1-0' ? 'chip-on' : ''}}" data-val="1-0" bindtap="onSelectResult">白胜</view>
+        <view class="chip {{result === '1/2-1/2' ? 'chip-on' : ''}}" data-val="1/2-1/2" bindtap="onSelectResult">和棋</view>
+        <view class="chip {{result === '0-1' ? 'chip-on' : ''}}" data-val="0-1" bindtap="onSelectResult">黑胜</view>
+      </view>
+    </view>
+    <view class="form-row" style="border-bottom: none; padding-bottom: 4rpx;">
+      <text class="form-label">开局</text>
+      <input class="form-input" value="{{opening}}" data-field="opening" bindinput="onFieldInput" placeholder="例如 西班牙开局（可选）" />
+    </view>
+  </view>
+
+  <button class="btn-primary" loading="{{saving}}" bindtap="submitGame">校验并进入复盘</button>
+</view>

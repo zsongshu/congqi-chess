@@ -1,0 +1,80 @@
+<view class="page-wrap">
+  <view class="hero-card">
+    <view class="hero-title">3 · 成长历程与目标</view>
+    <view class="hero-sub">按赛事目录整理比赛档案，持续追踪下一阶段升级目标</view>
+  </view>
+
+  <view class="card">
+    <view class="stat-row">
+      <view class="stat-box">
+        <view class="stat-val">{{totalGames}}</view>
+        <view class="muted">总对局</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-val">{{winRate}}%</view>
+        <view class="muted">胜率</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-val">{{doneGoals}}/{{goals.length}}</view>
+        <view class="muted">已完成目标</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">下一阶段升级目标</view>
+    <view class="goal-add-row">
+      <input
+        class="goal-input"
+        value="{{newGoal}}"
+        bindinput="onGoalInput"
+        placeholder="新增目标，如：巩固黑棋反 d4 防御"
+      />
+      <button class="goal-btn" bindtap="addGoal">添加</button>
+    </view>
+
+    <view wx:if="{{goals.length === 0}}" class="empty-tip">暂无目标，先定一个小目标吧</view>
+    <view wx:for="{{goals}}" wx:key="_id" class="goal-item" data-idx="{{index}}" bindtap="onToggleGoal">
+      <view class="goal-check {{item.done ? 'goal-check-on' : ''}}">{{item.done ? '✓' : ''}}</view>
+      <text class="goal-text {{item.done ? 'goal-text-done' : ''}}">{{item.title}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">赛事目录与对局档案</view>
+    <scroll-view class="folder-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+      <view class="folder-tabs">
+        <view
+          wx:for="{{folderTabs}}"
+          wx:key="name"
+          class="folder-tab {{activeFolder === item.name ? 'folder-tab-on' : ''}}"
+          data-name="{{item.name}}"
+          bindtap="selectFolderTab"
+        >
+          {{item.name}} ({{item.count}})
+        </view>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{filteredGames.length === 0}}" class="empty-tip">当前目录下暂无对局，去「1 录入」添加吧</view>
+    <view
+      wx:for="{{filteredGames}}"
+      wx:key="_id"
+      class="game-item"
+      data-idx="{{index}}"
+      bindtap="openGame"
+    >
+      <view class="game-left">
+        <view class="game-title-row">
+          <text class="game-name">对阵 {{item.opponent || "未命名对手"}}</text>
+          <text class="folder-badge">{{item.folder}}</text>
+        </view>
+        <view class="muted">{{item.opening || "待识别开局"}} · {{item.color === 'black' ? '执黑' : '执白'}} · {{item.moveCount || 0}} 步</view>
+      </view>
+      <view class="game-right">
+        <text class="result-pill">{{item.result || '-'}}</text>
+        <view class="muted" style="margin-top: 4rpx;">点开复盘</view>
+      </view>
+    </view>
+  </view>
+</view>

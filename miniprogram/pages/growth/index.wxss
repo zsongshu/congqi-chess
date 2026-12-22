@@ -1,0 +1,171 @@
+.stat-row {
+  display: flex;
+  gap: 14rpx;
+}
+
+.stat-box {
+  flex: 1;
+  background: #faf8f3;
+  border-radius: 14rpx;
+  padding: 20rpx 10rpx;
+  text-align: center;
+}
+
+.stat-val {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0f1d32;
+  margin-bottom: 4rpx;
+}
+
+.goal-add-row {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.goal-input {
+  flex: 1;
+  background: #f6f4ef;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  height: 70rpx;
+  font-size: 26rpx;
+  color: #1e2430;
+}
+
+.goal-btn {
+  background: #0f1d32;
+  color: #d8b26e;
+  border-radius: 12rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  padding: 0 28rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  border: none;
+}
+
+.goal-btn::after {
+  border: none;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 4rpx;
+  border-bottom: 1rpx solid #f0ede6;
+}
+
+.goal-check {
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 10rpx;
+  border: 2rpx solid #c2c8d2;
+  margin-right: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #d8b26e;
+  flex-shrink: 0;
+}
+
+.goal-check-on {
+  background: #0f1d32;
+  border-color: #0f1d32;
+}
+
+.goal-text {
+  font-size: 26rpx;
+  color: #1e2430;
+}
+
+.goal-text-done {
+  color: #98a1b0;
+  text-decoration: line-through;
+}
+
+.folder-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: 14rpx;
+}
+
+.folder-tabs {
+  display: inline-flex;
+  gap: 12rpx;
+  padding-bottom: 4rpx;
+}
+
+.folder-tab {
+  display: inline-block;
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  background: #f2efe8;
+  color: #5c6472;
+  font-size: 24rpx;
+}
+
+.folder-tab-on {
+  background: #0f1d32;
+  color: #d8b26e;
+  font-weight: 600;
+}
+
+.game-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 4rpx;
+  border-bottom: 1rpx solid #f0ede6;
+}
+
+.game-left {
+  flex: 1;
+  padding-right: 16rpx;
+}
+
+.game-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 6rpx;
+}
+
+.game-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0f1d32;
+}
+
+.folder-badge {
+  font-size: 20rpx;
+  padding: 3rpx 12rpx;
+  border-radius: 8rpx;
+  background: #f0ece2;
+  color: #7c622c;
+}
+
+.game-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.result-pill {
+  display: inline-block;
+  background: rgba(216, 178, 110, 0.18);
+  color: #9e7527;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  color: #8c94a3;
+  font-size: 24rpx;
+  padding: 28rpx 0;
+}

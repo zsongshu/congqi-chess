@@ -1,0 +1,9 @@
+{
+  "name": "aiService",
+  "version": "1.0.0",
+  "description": "淙棋国象统一 AI 云函数（拍照识谱 + 教练复盘）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

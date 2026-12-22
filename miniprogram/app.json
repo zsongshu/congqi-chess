@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/input/index",
+    "pages/review/index",
+    "pages/growth/index"
+  ],
+  "window": {
+    "backgroundColor": "#F6F4EF",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0F1D32",
+    "navigationBarTitleText": "淙棋国象",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#7B8494",
+    "selectedColor": "#0F1D32",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/input/index",
+        "text": "1 录入"
+      },
+      {
+        "pagePath": "pages/review/index",
+        "text": "2 复盘"
+      },
+      {
+        "pagePath": "pages/growth/index",
+        "text": "3 档案"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
