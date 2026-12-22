@@ -41,7 +41,10 @@
   </view>
 
   <view class="card">
-    <view class="section-title">赛事目录与对局档案</view>
+    <view class="row-between" style="margin-bottom: 12rpx;">
+      <view class="section-title" style="margin-bottom: 0;">赛事目录与对局档案</view>
+      <button class="btn-ghost" bindtap="exportFolderPgn">导出本目录</button>
+    </view>
     <scroll-view class="folder-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
       <view class="folder-tabs">
         <view

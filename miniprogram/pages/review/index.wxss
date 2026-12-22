@@ -6,6 +6,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12rpx;
+}
+
+.meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-shrink: 0;
 }
 
 .meta-title {
@@ -132,30 +140,76 @@
   margin-bottom: 4rpx;
 }
 
-.move-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10rpx 12rpx;
+.sheet-wrap {
+  background: #f8f7f3;
+  border-radius: 14rpx;
+  overflow: hidden;
+  border: 1rpx solid #ebe6dc;
 }
 
-.move-pill {
-  padding: 10rpx 18rpx;
+.sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 8rpx 14rpx;
+  border-bottom: 1rpx solid #eeeae2;
+}
+
+.sheet-row:last-child {
+  border-bottom: none;
+}
+
+.sheet-head {
+  background: #f0ece3;
+  font-size: 22rpx;
+  color: #5c6472;
+  font-weight: 600;
+  padding: 10rpx 14rpx;
+}
+
+.sheet-no {
+  width: 56rpx;
+  font-size: 23rpx;
+  color: #8a8f98;
+  font-family: ui-monospace, Menlo, monospace;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.sheet-col {
+  flex: 1;
+  text-align: left;
+  padding-left: 12rpx;
+}
+
+.sheet-cell {
+  flex: 1;
+  min-width: 0;
+  height: 54rpx;
+  line-height: 54rpx;
+  background: #ffffff;
+  border: 1rpx solid #e2ddd2;
   border-radius: 10rpx;
-  background: #f4f2ec;
-  color: #364152;
+  padding: 0 12rpx;
   font-size: 24rpx;
   font-family: ui-monospace, Menlo, monospace;
-  text-align: left;
+  color: #1e2430;
   box-sizing: border-box;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.move-pill-on {
+.sheet-cell-on {
   background: #0f1d32;
+  border-color: #0f1d32;
   color: #d8b26e;
   font-weight: 600;
+}
+
+.sheet-cell-empty {
+  color: #b7bdc8;
+  background: #faf9f6;
 }
 
 .coach-card {

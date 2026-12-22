@@ -1,10 +1,28 @@
-const { SAMPLE_PGN, parsePgn, buildRenderGrid } = require("../../utils/pgn");
+const { SAMPLE_PGN, parsePgn, buildRenderGrid, formatStandardPgn } = require("../../utils/pgn");
 const { listGames, saveGoal } = require("../../utils/storage");
+
+function buildMoveRows(moves) {
+  const list = moves || [];
+  const rows = [];
+  for (let i = 0; i < list.length; i += 2) {
+    const w = list[i];
+    const b = list[i + 1];
+    rows.push({
+      moveNo: w ? w.moveNo : Math.floor(i / 2) + 1,
+      white: w ? w.san : "",
+      whiteIndex: w ? w.index : -1,
+      black: b ? b.san : "",
+      blackIndex: b ? b.index : -1,
+    });
+  }
+  return rows;
+}
 
 Page({
   data: {
     game: {},
     moves: [],
+    moveRows: [],
     snapshots: [],
     stepIndex: 0,
     maxStep: 0,
@@ -41,12 +59,14 @@ Page({
   loadGame(game) {
     const parsed = parsePgn(game.pgn || SAMPLE_PGN);
     const snapshots = parsed.snapshots || [];
+    const moves = parsed.moves || [];
     const maxStep = Math.max(0, snapshots.length - 1);
     const startIdx = Math.min(maxStep, 0);
     const flipped = game.color === "black";
     this.setData({
       game,
-      moves: parsed.moves || [],
+      moves,
+      moveRows: buildMoveRows(moves),
       snapshots,
       stepIndex: startIdx,
       maxStep,
@@ -145,6 +165,21 @@ Page({
     } finally {
       this.setData({ analyzing: false });
     }
+  },
+
+  copyPgn() {
+    const game = this.data.game || {};
+    if (!game.pgn || !String(game.pgn).trim()) {
+      wx.showToast({ title: "暂无可导出的 PGN", icon: "none" });
+      return;
+    }
+    const text = formatStandardPgn(game);
+    wx.setClipboardData({
+      data: text,
+      success: () => {
+        wx.showToast({ title: "已复制标准 PGN", icon: "success" });
+      },
+    });
   },
 
   async adoptGoal() {

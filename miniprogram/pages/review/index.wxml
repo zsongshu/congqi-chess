@@ -5,7 +5,10 @@
         <view class="meta-title">对阵 {{game.opponent || "示例棋局"}}</view>
         <view class="muted">{{game.opening || "西班牙开局"}} · {{game.color === 'black' ? '执黑' : '执白'}} · {{game.result || '1-0'}}</view>
       </view>
-      <button class="btn-ghost" bindtap="flipBoard">翻转棋盘</button>
+      <view class="meta-actions">
+        <button class="btn-ghost" bindtap="copyPgn">复制 PGN</button>
+        <button class="btn-ghost" bindtap="flipBoard">翻转棋盘</button>
+      </view>
     </view>
   </view>
 
@@ -56,15 +59,28 @@
 
   <view class="card">
     <view class="section-title">着法列表</view>
-    <view class="move-list">
-      <view
-        wx:for="{{moves}}"
-        wx:key="index"
-        class="move-pill {{stepIndex === item.index ? 'move-pill-on' : ''}}"
-        data-idx="{{item.index}}"
-        bindtap="jumpTo"
-      >
-        {{item.label}}
+    <view class="sheet-wrap">
+      <view class="sheet-row sheet-head">
+        <text class="sheet-no">#</text>
+        <text class="sheet-col">白方</text>
+        <text class="sheet-col">黑方</text>
+      </view>
+      <view wx:for="{{moveRows}}" wx:key="moveNo" class="sheet-row">
+        <text class="sheet-no">{{item.moveNo}}.</text>
+        <view
+          class="sheet-cell {{stepIndex === item.whiteIndex ? 'sheet-cell-on' : ''}} {{item.whiteIndex < 0 ? 'sheet-cell-empty' : ''}}"
+          data-idx="{{item.whiteIndex}}"
+          bindtap="{{item.whiteIndex >= 0 ? 'jumpTo' : ''}}"
+        >
+          {{item.white || '-'}}
+        </view>
+        <view
+          class="sheet-cell {{stepIndex === item.blackIndex ? 'sheet-cell-on' : ''}} {{item.blackIndex < 0 ? 'sheet-cell-empty' : ''}}"
+          data-idx="{{item.blackIndex}}"
+          bindtap="{{item.blackIndex >= 0 ? 'jumpTo' : ''}}"
+        >
+          {{item.black || '-'}}
+        </view>
       </view>
     </view>
   </view>

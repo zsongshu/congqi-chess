@@ -1,3 +1,4 @@
+const { formatStandardPgn } = require("../../utils/pgn");
 const { listGames, listGoals, saveGoal, toggleGoal } = require("../../utils/storage");
 
 Page({
@@ -91,6 +92,21 @@ Page({
     if (!goal) return;
     await toggleGoal(goal);
     this.refreshAll();
+  },
+
+  exportFolderPgn() {
+    const list = this.data.filteredGames || [];
+    if (list.length === 0) {
+      wx.showToast({ title: "当前目录暂无对局", icon: "none" });
+      return;
+    }
+    const bundle = list.map((g) => formatStandardPgn(g)).join("\n\n");
+    wx.setClipboardData({
+      data: bundle,
+      success: () => {
+        wx.showToast({ title: `已复制 ${list.length} 盘 PGN`, icon: "success" });
+      },
+    });
   },
 
   openGame(e) {

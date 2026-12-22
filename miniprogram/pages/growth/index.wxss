@@ -1,3 +1,10 @@
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
 .stat-row {
   display: flex;
   gap: 14rpx;

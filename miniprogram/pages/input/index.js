@@ -1,5 +1,36 @@
-const { SAMPLE_PGN, parsePgn } = require("../../utils/pgn");
+const { SAMPLE_PGN, cleanPgnMoves, parsePgn } = require("../../utils/pgn");
 const { DEFAULT_FOLDER, saveGame, listFolders } = require("../../utils/storage");
+
+function buildMoveRows(rawPgn) {
+  const tokens = cleanPgnMoves(rawPgn);
+  const rows = [];
+  for (let i = 0; i < tokens.length; i += 2) {
+    rows.push({
+      moveNo: Math.floor(i / 2) + 1,
+      white: tokens[i] || "",
+      black: tokens[i + 1] || "",
+    });
+  }
+  return rows.length > 0 ? rows : [{ moveNo: 1, white: "", black: "" }];
+}
+
+function rowsToPgn(rows) {
+  const parts = [];
+  for (let i = 0; i < rows.length; i++) {
+    const w = String((rows[i] && rows[i].white) || "").trim();
+    const b = String((rows[i] && rows[i].black) || "").trim();
+    if (!w && !b) continue;
+    const no = i + 1;
+    if (w && b) {
+      parts.push(`${no}. ${w} ${b}`);
+    } else if (w) {
+      parts.push(`${no}. ${w}`);
+    } else {
+      parts.push(`${no}... ${b}`);
+    }
+  }
+  return parts.join(" ");
+}
 
 Page({
   data: {
@@ -9,6 +40,8 @@ Page({
     recognizing: false,
     uncertainMoves: [],
     pgn: "",
+    pgnMode: "grid",
+    moveRows: [{ moveNo: 1, white: "", black: "" }],
     folder: "",
     folderOptions: [],
     opponent: "",
@@ -165,6 +198,8 @@ Page({
       }
       const updates = {
         pgn: result.pgn || "",
+        pgnMode: "grid",
+        moveRows: buildMoveRows(result.pgn || ""),
         uncertainMoves: (result.uncertainMoves || []).map((m) => ({
           ...m,
           candidates: Array.isArray(m.candidates) ? m.candidates.join(" / ") : "",
@@ -217,6 +252,8 @@ Page({
   fillSample() {
     this.setData({
       pgn: SAMPLE_PGN,
+      pgnMode: "grid",
+      moveRows: buildMoveRows(SAMPLE_PGN),
       folder: "2026长沙大师赛",
       opponent: "棋友示例",
       opponentElo: "1600",
@@ -227,9 +264,44 @@ Page({
     this.validatePgn(SAMPLE_PGN);
   },
 
+  onSwitchPgnMode(e) {
+    const mode = e.currentTarget.dataset.mode;
+    if (mode === this.data.pgnMode) return;
+    if (mode === "grid") {
+      this.setData({
+        pgnMode: "grid",
+        moveRows: buildMoveRows(this.data.pgn),
+      });
+    } else {
+      const nextPgn = this.data.pgn || rowsToPgn(this.data.moveRows);
+      this.setData({
+        pgnMode: "text",
+        pgn: nextPgn,
+      });
+    }
+  },
+
+  onMoveCellInput(e) {
+    const idx = Number(e.currentTarget.dataset.idx);
+    const side = e.currentTarget.dataset.side;
+    const val = e.detail.value;
+    const rows = this.data.moveRows.slice();
+    if (!rows[idx]) return;
+    rows[idx] = { ...rows[idx], [side]: val };
+    const nextPgn = rowsToPgn(rows);
+    this.setData({ moveRows: rows, pgn: nextPgn });
+    this.validatePgn(nextPgn);
+  },
+
+  addMoveRow() {
+    const rows = this.data.moveRows.slice();
+    rows.push({ moveNo: rows.length + 1, white: "", black: "" });
+    this.setData({ moveRows: rows });
+  },
+
   onPgnInput(e) {
     const val = e.detail.value;
-    this.setData({ pgn: val });
+    this.setData({ pgn: val, moveRows: buildMoveRows(val) });
     this.validatePgn(val);
   },
 

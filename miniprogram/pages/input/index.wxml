@@ -36,15 +36,54 @@
   <view class="card">
     <view class="row-between" style="margin-bottom: 12rpx;">
       <view class="section-title" style="margin-bottom: 0;">PGN 棋谱录入</view>
-      <button class="btn-ghost" bindtap="fillSample">填入示例</button>
+      <view class="pgn-head-actions">
+        <view class="mode-switch">
+          <text class="mode-item {{pgnMode === 'grid' ? 'mode-on' : ''}}" data-mode="grid" bindtap="onSwitchPgnMode">双列</text>
+          <text class="mode-item {{pgnMode === 'text' ? 'mode-on' : ''}}" data-mode="text" bindtap="onSwitchPgnMode">原文</text>
+        </view>
+        <button class="btn-ghost" bindtap="fillSample">填入示例</button>
+      </view>
     </view>
+
+    <view wx:if="{{pgnMode === 'grid'}}" class="sheet-wrap">
+      <view class="sheet-row sheet-head">
+        <text class="sheet-no">#</text>
+        <text class="sheet-col">白方</text>
+        <text class="sheet-col">黑方</text>
+      </view>
+      <view wx:for="{{moveRows}}" wx:key="moveNo" class="sheet-row">
+        <text class="sheet-no">{{item.moveNo}}.</text>
+        <input
+          class="sheet-input {{checkError && errorMoveNo === item.moveNo && errorSide === '白方' ? 'sheet-input-err' : ''}}"
+          value="{{item.white}}"
+          data-idx="{{index}}"
+          data-side="white"
+          bindinput="onMoveCellInput"
+          placeholder="-"
+        />
+        <input
+          class="sheet-input {{checkError && errorMoveNo === item.moveNo && errorSide === '黑方' ? 'sheet-input-err' : ''}}"
+          value="{{item.black}}"
+          data-idx="{{index}}"
+          data-side="black"
+          bindinput="onMoveCellInput"
+          placeholder="-"
+        />
+      </view>
+      <view class="sheet-foot">
+        <button class="btn-add-row" bindtap="addMoveRow">+ 新增回合</button>
+      </view>
+    </view>
+
     <textarea
+      wx:else
       class="pgn-input"
       value="{{pgn}}"
       bindinput="onPgnInput"
       maxlength="-1"
       placeholder="粘贴标准 PGN，例如：1. e4 e5 2. Nf3 Nc6 ..."
     ></textarea>
+
     <view wx:if="{{checkError}}" class="error-box">
       第 {{errorMoveNo}} 回合 {{errorSide}} 异常：{{checkError}}
     </view>

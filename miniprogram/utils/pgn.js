@@ -299,8 +299,32 @@ function buildRenderGrid(snapshot, flipped) {
   return rows;
 }
 
+function formatStandardPgn(game) {
+  const g = game || {};
+  const eventName = (g.folder || "日常对局").trim();
+  const result = g.result || "*";
+  const whiteName = g.color === "black" ? g.opponent || "对手" : "我方";
+  const blackName = g.color === "black" ? "我方" : g.opponent || "对手";
+  const lines = [
+    `[Event "${eventName}"]`,
+    `[White "${whiteName}"]`,
+    `[Black "${blackName}"]`,
+    `[Result "${result}"]`,
+  ];
+  if (g.opening) {
+    lines.push(`[Opening "${g.opening}"]`);
+  }
+  const body = String(g.pgn || "")
+    .replace(/\[[^\]]*\]/g, "")
+    .trim();
+  const suffix = /\s(1-0|0-1|1\/2-1\/2|\*)$/.test(body) ? "" : ` ${result}`;
+  return `${lines.join("\n")}\n\n${body}${suffix}`.trim();
+}
+
 module.exports = {
   SAMPLE_PGN,
+  cleanPgnMoves,
   parsePgn,
   buildRenderGrid,
+  formatStandardPgn,
 };
